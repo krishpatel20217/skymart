@@ -6,20 +6,29 @@ import Mainlayout from '../layouts/Mainlayout'
 import Home from '../pages/Home'
 import About from '../pages/About'
 import ProtectMain from './ProtectMain'
+import PublicRoutes from "./PublicRoutes"
+import Users from "../pages/Users"
+import Product from "../pages/Product"
 
 const Approutes = () => {
     let router = createBrowserRouter([
         {
             path:'/auth',
-            element:<Authlayout/>,
+            element:<PublicRoutes/>,
             children:[
                 {
-                    path:'signin',
-                    element:<Signin/>
-                },
-                {
-                    path:'register',
-                    element:<Register/>
+                    path:'',
+                    element:<Authlayout/>,
+                    children:[
+                        {
+                            path:'signin',
+                            element:<Signin/>
+                        },
+                        {
+                            path:'register',
+                            element:<Register/>
+                        }
+                    ]
                 }
             ]
         },
@@ -38,6 +47,14 @@ const Approutes = () => {
                         {
                             path:'about',
                             element:<About/>
+                        },
+                        {
+                            path:'users',
+                            element:<Users/>
+                        },
+                        {
+                            path:'products',
+                            element:<Product/>
                         }
                     ]
                 }
